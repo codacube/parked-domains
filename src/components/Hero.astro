@@ -39,7 +39,7 @@ import ParticleTrail from './ParticleTrail.astro';
     console.log(spanElements)
     
     waapi.animate('span', {
-      translate: `0 -4rem`,
+      translateY: `-4rem`,
       delay: stagger(100),
       duration: 600,
       loop: true,
@@ -47,14 +47,29 @@ import ParticleTrail from './ParticleTrail.astro';
       // reversed: true,
       ease: 'inOut(2)'
     })
+    animate('h1', {
+      translateX: [
+        { to: '-2rem', duration: 3000, easing: 'inOut(2)' },
+        { to: '0rem', duration: 3000, easing: 'inOut(2)' }, // Return to center
+        { to: '2rem', duration: 3000, easing: 'intOut(2)' },
+        { to: '0rem', duration: 3000, easing: 'inOut(2)' } // Return to center
+      ],
+      delay: 3000,
+      loop: true,
+      loopDelay: 3000,
+      // alternate: true,
+      // reversed: true,
+    })
     waapi.animate('span', {
-      //color: ['#f00', '#0f0', '#00f', '#ff0', '#0ff', '#f0f', '#fff'],
-      color: ['--var(col1)', '--var(col2)', '--var(col3)'],
+      // color: ['#f00', '#0f0', '#00f', '#ff0', '#0ff', '#f0f', '#fff'],
+      color: ['var(--col1)', 'var(--col2)', 'var(--col3)'],
+      // color: ['#000', '#fff'],
       duration: 4000,
       easing: 'linear',
       loop: true,
-      direction: 'alternate',
-      delay: stagger(100)
+      // reverse: true,
+      delay: stagger(100),
+      ease: 'inOut(4)'
     });
 
     /* SCROLLER
