@@ -3,56 +3,94 @@ import { animate } from 'animejs';
 import ParticleTrail from './ParticleTrail.astro';
 ---
 
-<div class="marquee-container">
-    <div class="marquee-track" id="marqueeTrack">
-        <h1 id="title" class="section-border title">Hi ... Jamie!</h1>
+<!-- <div class="marquee-container"> -->
+    <!-- <div class="marquee-track mx-auto" id="marqueeTrack"> -->
+     <div class="h-full w-full">
+        <h1 id="title" class="section-border title flex align-center justify-center">
+          <span>H</span>
+          <span>i</span>
+          <span>&nbsp;</span>
+          <span>.</span>
+          <span>.</span>
+          <span>.</span>
+          <span>&nbsp;</span>
+          <span>J</span>
+          <span>a</span>
+          <span>m</span>
+          <span>i</span>
+          <span>e</span>
+        </h1>
     </div>
-</div>
+    <!-- </div> -->
+<!-- </div> -->
 <!-- <ParticleTrail /> -->
 
 <script>
-    import {animate, JSAnimation} from 'animejs'
+    import {waapi, animate, JSAnimation, stagger, utils} from 'animejs'
 
-    const marqueeTrack = document.getElementById('marqueeTrack');
-    if (!marqueeTrack) {
-        console.error("Missing marquee track element");
-        throw new Error("Missing marquee track element");
-    }
+    // const marqueeTrack = document.getElementById('marqueeTrack');
+    // if (!marqueeTrack) {
+    //     console.error("Missing marquee track element");
+    //     throw new Error("Missing marquee track element");
+    // }
 
-    const baseText = marqueeTrack.children[0];
-
-  let animation:JSAnimation | null = null;
-
-  function buildMarquee() {
-    if (!marqueeTrack) return;
-
-    // Stop and reset previous animation
-    if (animation) animation.pause();
-    marqueeTrack.innerHTML = '';
-    marqueeTrack.appendChild(baseText.cloneNode(true));
-
-    // Clone until track is twice the window width
-    while (marqueeTrack.offsetWidth < window.innerWidth * 2) {
-      marqueeTrack.appendChild(baseText.cloneNode(true));
-    }
-
-    const totalWidth = marqueeTrack.offsetWidth / 2;
-
-    animation = animate("#marqueeTrack", {
-      translateX: [`0`, `-${totalWidth}px`],
-      duration: 10000,
+    // const baseText = marqueeTrack.children[0];
+    const spanElements = utils.$('span')
+    console.log(spanElements)
+    
+    waapi.animate('span', {
+      translate: `0 -4rem`,
+      delay: stagger(100),
+      duration: 600,
+      loop: true,
+      alternate: true,
+      // reversed: true,
+      ease: 'inOut(2)'
+    })
+    waapi.animate('span', {
+      //color: ['#f00', '#0f0', '#00f', '#ff0', '#0ff', '#f0f', '#fff'],
+      color: ['--var(col1)', '--var(col2)', '--var(col3)'],
+      duration: 4000,
       easing: 'linear',
-      loop: true
+      loop: true,
+      direction: 'alternate',
+      delay: stagger(100)
     });
-  }
 
-  window.addEventListener('load', buildMarquee);
-  let resizeTimeout: ReturnType<typeof setTimeout>;
-  window.addEventListener('resize', () => {
-    // Debounce resize to avoid excessive cloning
-    clearTimeout(resizeTimeout);
-    resizeTimeout = setTimeout(buildMarquee, 200);
-  });
+    /* SCROLLER
+    let animation:JSAnimation | null = null;
+
+    function buildMarquee() {
+      if (!marqueeTrack) return;
+
+      // Stop and reset previous animation
+      if (animation) animation.pause();
+      marqueeTrack.innerHTML = '';
+      marqueeTrack.appendChild(baseText.cloneNode(true));
+
+      // Clone until track is twice the window width
+      while (marqueeTrack.offsetWidth < window.innerWidth * 2) {
+        marqueeTrack.appendChild(baseText.cloneNode(true));
+      }
+
+      const totalWidth = marqueeTrack.offsetWidth / 2;
+
+      animation = animate("#marqueeTrack", {
+        translateX: [`0`, `-${totalWidth}px`],
+        duration: 10000,
+        easing: 'linear',
+        loop: true
+      });
+    }
+
+    window.addEventListener('load', buildMarquee);
+    let resizeTimeout: ReturnType<typeof setTimeout>;
+    window.addEventListener('resize', () => {
+      // Debounce resize to avoid excessive cloning
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(buildMarquee, 200);
+    });
+    */
 
     // import { animate, stagger } from "animejs"
     
