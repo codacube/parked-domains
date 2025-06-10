@@ -27,4 +27,4 @@ pnpm-debug.log*
 TODO.md
 
 # Ignore all markdown files in the blog directory
-blog/*.md
+*/blog/*.md
