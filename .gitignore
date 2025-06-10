@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # Don't document to do list - might contain sensitive information
 TODO.md
+
+# Ignore all markdown files in the blog directory
+blog/*.md

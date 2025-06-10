@@ -1,6 +1,8 @@
 ---
 import astroLogo from '../assets/astro.svg';
 import background from '../assets/background.svg';
+// Supports only weight 400
+import '@fontsource-variable/honk';
 ---
 
 <div id="container">
@@ -11,7 +13,7 @@ import background from '../assets/background.svg';
 				><img src={astroLogo.src} width="115" height="48" alt="Astro Homepage" /></a
 			>
 			<h1>
-				To get started, open the <code><pre>src/pages</pre></code> directory in your project.
+				!!! Hi Jamie !!!
 			</h1>
 			<section id="links">
 				<a class="button" href="https://docs.astro.build">Read our docs</a>
@@ -42,6 +44,26 @@ import background from '../assets/background.svg';
 </div>
 
 <style>
+	/* Register your custom font family and tell the browser where to find it. */
+	@font-face {
+		font-family: 'Bigger Display';
+		font-style: normal;
+		font-weight: 700;
+		src: url('/fonts/Bigger-Display.woff2') format('woff2');
+		font-display: swap;
+		text-rendering: optimizelegibility;
+	}
+
+	/* Requires a licence - https://djr.com/fit */
+	@font-face {
+		font-family: 'Fit Variable';
+		font-style: normal;
+		font-weight: 700;
+		src: url('/fonts/FitVariable-VF.woff') format('woff');
+		font-display: swap;
+		text-rendering: optimizelegibility;
+	}
+
 	#background {
 		position: fixed;
 		top: 0;
@@ -53,7 +75,7 @@ import background from '../assets/background.svg';
 	}
 
 	#container {
-		font-family: Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif;
+		font-family: 'Honk Variable', 'Fit Variable', Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif;
 		height: 100%;
 	}
 
@@ -72,8 +94,9 @@ import background from '../assets/background.svg';
 	}
 
 	h1 {
-		font-size: 22px;
+		font-size: 72px;
 		margin-top: 0.25em;
+		font-family: 'Honk Variable', system-ui;
 	}
 
 	#links {

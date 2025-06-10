@@ -1,0 +1,71 @@
+---
+// import { useEffect } from 'react';
+import { animate } from 'animejs';
+---
+
+<style>
+  #trail-container {
+    position: relative;
+    display: inline-block;
+  }
+
+  #trail-text {
+    font-size: 2rem;
+    font-weight: bold;
+    position: relative;
+    z-index: 2;
+  }
+
+  .particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ff6b81;
+    pointer-events: none;
+    z-index: 1;
+  }
+</style>
+
+<div id="trail-container">
+  <div id="trail-text">Trail Me</div>
+</div>
+
+<script>
+//   import { useEffect } from 'react';
+  import {animate} from 'animejs';
+
+//   useEffect(() => {
+    const text = document.getElementById('trail-text');
+    const container = document.getElementById('trail-container');
+
+    animate("#trail-text", {
+      translateX: [0, 300],
+      duration: 3000,
+      easing: 'easeInOutSine',
+      direction: 'alternate',
+      loop: true,
+      update: function() {
+        if (!text) return
+        
+        const rect = text.getBoundingClientRect();
+        const offsetX = window.scrollX + rect.left;
+        const offsetY = window.scrollY + rect.top;
+
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        particle.style.left = offsetX + rect.width / 2 + 'px';
+        particle.style.top = offsetY + rect.height / 2 + 'px';
+        document.body.appendChild(particle);
+
+        animate(particle, {
+          opacity: [1, 0],
+          scale: [1, 0.3],
+          easing: 'easeOutQuad',
+          duration: 800,
+          complete: () => particle.remove()
+        });
+      }
+    });
+//   }, []);
+</script>

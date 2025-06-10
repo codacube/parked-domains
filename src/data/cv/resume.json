@@ -1,0 +1,559 @@
+{
+    "basics": {
+      "name": "Jamie Smith",
+      "label": "ICT Specialist",
+      "image": "",
+      "email": "js@codacube.co.nz",
+      "phone": "021 041 5999",
+      "url": "https://hijamie.com",
+      "_summary-1": "Results-driven software developer with 13 years of experience in designing, developing, and implementing innovative software solutions. Seeking to return to the tech industry after 14 years focused on caregiving and volunteer health and safety roles. Passionate about learning and adaptability, I am eager to contribute to a dynamic development team with strong technical skills and a commitment to continuous improvement.",
+      "summary": "Experienced software developer with 13 years designing, developing, and implementing innovative software solutions. Alongside software development I've provided support, training, and marketing of products. I'm returning to the tech industry after 14 years focused on primarily caregiving and carrying out various volunteer roles.  I'm passionate about all things tech, and continued learning.  I am eager to contribute to a dynamic development team by leveraging strong technical skills in software development, alongside a commitment to continuous improvement.",
+      "_summary-2": "Results-driven software developer with 13 years of experience in designing, developing, and implementing innovative software solutions. After dedicating the past 14 years to being a primary caregiver and an active volunteer health and safety officer at Playcentre, I am eager to return to the tech industry. My time away has reinforced my passion for learning and adaptability, and I am now ready to take on new challenges and contribute to a dynamic development team.",
+      "location": {
+        "address": "-",
+        "postalCode": "2019",
+        "city": "Auckland",
+        "countryCode": "NZ",
+        "region": "Auckland"
+      },
+      "profiles": [{
+        "network": "LinkedIn",
+        "username": "codacube",
+        "url": "https://linkedin.com/codacube"
+      },
+      {
+        "network": "Github",
+        "username": "codacube",
+        "url": "https://github.com/codacube"
+      }]
+    },
+    "work": [
+        {
+      "organization": "Acclaim Software Ltd",
+      "location": "Auckland, NZ",
+      "description": "Casual",
+      "position": "Software Developer",
+      "url": "https://www.acclaim.co.nz",
+      "startDate": "2018-02-01",
+      "endDate": "2021-09-01",
+      "summary": "Casual role upgrading Focus Magic for the Mac",
+      "highlights": [
+        "Upgraded to the latest Photoshop SDK (Apple M1 chips)",
+        "Processing images using threads, also UI changes and updates",
+        "Notarised the plugin and Provided documentation"
+        ]
+    },
+    {
+        "organization": "Acclaim Software Ltd",
+        "location": "Auckland, NZ",
+        "description": "Focusing software and accounting software solutions",
+        "position": "Senior Programmer",
+        "url": "https://www.acclaim.co.nz",
+        "startDate": "2004-01-01",
+        "endDate": "2012-08-01",
+        "summary": "Returned to Acclaim on the call of an ambitious goal.",
+        "highlights": [
+          "Contributed to the development of an democratised search engine using C/C++ and CGI",
+          "Proposed and designed a new UI for Cashbook Complete to modernise it, make it more user friendly and appealing to end users",
+          "I single handedly upgraded Cashbook Complete from version 4 to version 5, and was awarded a bonus trip for my effort"
+        ]
+      },
+      {
+        "organization": "Fliway Group",
+        "location": "Auckland, NZ",
+        "description": "Logistics, Domestic Deliveries, International Freight",
+        "position": "Analyst Programmer",
+        "url": "https://www.fliway.com",
+        "startDate": "2004-03-01",
+        "endDate": "2005-11-01",
+        "summary": "TODO - highlight the two parts, scanner project and software development",
+        "highlights": [
+          "Responsible for implementation and ongoing of support of signature capture project and introduction of new scanner systems.",
+          "I co-ordinated installs for branches throughout NZ. I created all end user documentation, and conducted one on one training sessions for all branch managers.",
+          "Created testing procedures to identify potential software bugs",
+          "I provided nationwide support of the scanner solution, for both hardware and software.",
+          "Continuously gained feedback and worked with multiple levels of the business (delivery drivers, management, and hardware/software vendors).",
+          "Also responsible for development of various automated KPI reporting across domestic transport and logistics.  Used by clients such as IBM, HP, Fuji Xerox, and Panasonic.",
+          "Maintenance and support of programs in the Fliway International system (involved learning Unibasic/Unidata)",
+          "Support and testing of new and existing functionality in the Fliway Transport system"
+        ],
+        "skills": [
+          "Problem Solving", "Project Management", "Project Integration", "Web Services", "VB.Net", "Crystal Reports"
+        ]
+      },
+      {
+        "organization": "Acclaim Software Ltd",
+        "location": "Auckland, NZ",
+        "description": "Bespoke softwware and database solutions, accounting product.",
+        "position": "Programmer",
+        "url": "https://www.acclaim.co.nz",
+        "startDate": "1998-08-01",
+        "endDate": "2004-03-01",
+        "summary": "",
+        "highlights": [
+          "I developed solutions and supported many client based systems and databases. I also developed, designed, supported, and tested our own in-house products used by thousands of customers. I enjoyed the technical challenges, exposure/variety/scope of work, and being able to have a direct impact on the business and it's customers."
+        ],
+        "skills": [
+          "Product Development"
+        ]
+      },
+      {
+        "organization": "Kiwi Packaging",
+        "location": "Auckland, NZ",
+        "description": "",
+        "position": "Programmer",
+        "url": "",
+        "startDate": "1997-07-01",
+        "endDate": "1997-12-01",
+        "summary": "As part of a two man team, I was responsible for the development of a purchase order and call management intranet system. The project used Active Server Pages. The work was mostly carried out remotely with a few site visits.",
+        "skills": [
+          "Problem Solving"
+        ]
+      }
+
+],
+    "volunteer": [
+        {
+            "organization": "KiwiHarvest",
+            "position": "Packer",
+            "url": "https://www.kiwiharvest.co.nz/",
+            "startDate": "2023-08-01",
+            "endDate": "2025-05-01",
+            "summary": "",
+            "highlights": [
+              "Participated in food rescue initiatives, collaborating with teams to repack and organize food donations for delivery to various charities.",
+              "Committed to volunteering 1-2 days a week"
+            ]
+        },
+        {
+            "organization": "Mission Heights Primary",
+            "position": "Volunteered Teaching Robots",
+            "url": "https://www.mhp.school.nz/",
+            "startDate": "2023-07-01",
+            "endDate": "2023-09-01",
+            "summary": "",
+            "highlights": [
+              "Spent a term teaching Year 0 and Year 1 students to use BlueBots for problem-solving and critical thinking.",
+              "Conducted sessions once a week, consecutively teaching 3 classes per session",
+              "Focusing on breaking down complex problems and predicting outcomes.",
+              "Received positive feedback from teachers, who noted the lessons complemented the term’s geometry curriculum."
+            ]
+          },
+          {
+            "organization": "Howick Photographic Society",
+            "position": "Committee Member",
+            "url": "https://www.howickphotographicsociety.org.nz/",
+            "startDate": "2022-03-01",
+            "endDate": "2023-03-01",
+            "summary": "",
+            "highlights": [
+              "I helped on the committee bringing their website up to date and learning their competition software",
+              "I also ran the Facebook page to attract new members",
+              "I continue to support their competition management and website software"
+            ]
+          },
+          {
+            "organization": "Bucklands Beach & Whitford Playcentres",
+            "position": "Health & Safety Officer / Parent Helper",
+            "url": "https://www.playcentre.org.nz/",
+            "startDate": "2014",
+            "endDate": "2022",
+            "summary": "",
+            "highlights": [
+              "Developed and implemented health and safety policies and procedures, ensuring a safe environment for children and staff.",
+              "Conducted regular safety audits and risk assessments, identifying and mitigating potential hazards.",
+              "Coordinated activities, managing timelines, resources, and volunteers to ensure smooth execution.",
+              "[TODO] Led initiatives to improve facilities and resources, including budgeting and fundraising efforts.",
+              "Worked closely with a diverse group of parents and educators to plan and deliver educational programs.",
+              "Promoted best practices and safety standards.",
+              "Acted as a liaison between parents, staff, and external organizations",
+              "Developed clear and concise documentation for health and safety protocols, enhancing communication and understanding.",
+              "Managed multiple responsibilities simultaneously, demonstrating strong organizational and time management skills.",
+              "Adapted to changing circumstances and needs, providing flexible and responsive support."
+            ]
+          }
+        ],
+    "education": [{
+      "institution": "Manukau Institute of Technology",
+      "url": "https://www.manukau.ac.nz/",
+      "area": "Information Systems",
+      "studyType": "Bachelors Degree",
+      "startDate": "1997",
+      "endDate": "1998",
+      "score": "",
+      "courses": [
+        ""
+      ]
+    },
+    {
+      "institution": "Manukau Institute of Technology",
+      "url": "https://www.manukau.ac.nz/",
+      "area": "Business Computing",
+      "studyType": "National Diploma",
+      "startDate": "1996",
+      "endDate": "1997",
+      "score": "",
+      "courses": [
+        ""
+      ]
+    },
+    {
+      "institution": "Manukau Institute of Technology",
+      "url": "https://www.manukau.ac.nz/",
+      "area": "Business Computing",
+      "studyType": "Advanced Certificate",
+      "startDate": "1995",
+      "endDate": "1996",
+      "score": "",
+      "courses": [
+        ""
+      ]
+    },
+    {
+      "institution": "Manukau Institute of Technology",
+      "url": "https://www.manukau.ac.nz/",
+      "area": "Business Computing",
+      "studyType": "Certificate",
+      "startDate": "1995",
+      "endDate": "1994",
+      "score": "",
+      "courses": [
+        ""
+      ]
+    }],
+    "awards": [{
+      "title": "Award",
+      "date": "2014-11-01",
+      "awarder": "Company",
+      "summary": "There is no spoon."
+    }],
+    "certificates": [{
+      "name": "Certificate",
+      "date": "2021-11-07",
+      "issuer": "Company",
+      "url": "https://certificate.com"
+    }],
+    "skills": [{
+      "name": "Web Development",
+      "level": "Master",
+      "keywords": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ]
+    },
+    {
+      "name": "Software Development",
+      "level": "Master",
+      "keywords": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ]
+    },
+    {
+        "name": "Technical",
+        "level": "",
+        "keywords": [
+            "test1",
+            "test2"
+            ]
+    },
+    {
+        "name": "Teaching / Support",
+    "level": "",
+    "keywords": [
+    "test1",
+    "test2"
+    ]
+    },
+    {
+        "name": "Results Focused",
+    "level": "",
+    "keywords": [
+    "test1",
+    "test2"
+    ]
+    },
+    {
+        "name": "Communication",
+    "level": "",
+    "keywords": [
+    "test1",
+    "test2"
+    ]
+    },
+    {
+        "name": "Logic / Critical Thinking",
+    "level": "",
+    "keywords": [
+    "test1",
+    "test2"
+    ]
+    },
+    {
+        "name": "Problem Solving",
+    "level": "",
+    "keywords": [
+    "test1",
+    "test2"
+    ]
+    },
+    {
+        "name": "Creative",
+    "level": "",
+    "keywords": [
+    "test1",
+    "test2"
+    ]
+    },
+    {
+        "name": "Attention to Detail",
+    "level": "",
+    "keywords": [
+    "test1",
+    "test2"
+    ]
+    },
+    {
+        "name": "Can-do attitude",
+    "level": "",
+    "keywords": [
+    "test1",
+    "test2"
+    ]
+    },
+    {
+        "name": "Integrity",
+    "level": "",
+    "keywords": [
+    "test1",
+    "test2"
+    ]
+    },
+    {
+        "name": "Work well with others",
+    "level": "",
+    "keywords": [
+    "test1",
+    "test2"
+    ]
+    },
+    {
+        "name": "Adaptable",
+    "level": "",
+    "keywords": [
+    "test1",
+    "test2"
+    ]
+    },
+    {
+        "name": "Innovative",
+    "level": "",
+    "keywords": [
+    "test1",
+    "test2"
+    ]
+    },
+    {
+        "name": "Diplomatic",
+    "level": "",
+    "keywords": [
+    "test1",
+    "test2"
+    ]
+    },
+    {
+        "name": "Multitasking",
+    "level": "",
+    "keywords": [
+    "test1",
+    "test2"
+    ]
+    },
+    {
+        "name": "Commitment",
+    "level": "",
+    "keywords": [
+    "test1",
+    "test2"
+    ]
+    },
+    {
+        "name": "Product Promotion and Training/Support",
+    "level": "",
+    "keywords": [
+    "test1",
+    "test2"
+    ]
+    },
+    {
+        "name": "Project Coordination",
+    "level": "",
+    "keywords": [
+    "test1",
+    "test2"
+    ]
+    },
+    {
+        "name": "Team Leadership / Collaboration",
+    "level": "",
+    "keywords": [
+    "test1",
+    "test2"
+    ]
+    }
+    ],
+    "technical_skills": [
+      {
+        "name": "C/C++ / MFC / Win32 API",
+        "level": "",
+        "keywords": [
+          "test1",
+          "test2"
+        ]
+      },
+      {
+        "name": "Objective-C",
+        "level": "",
+        "keywords": [
+          "test1",
+          "test2"
+        ]
+      },
+      {
+        "name": "Visual Basic",
+        "level": "",
+        "keywords": [
+          "test1",
+          "test2"
+        ]
+      },
+      {
+        "name": "MS Access",
+        "level": "",
+        "keywords": [
+          "test1",
+          "test2"
+        ]
+      },
+      {
+        "name": "SQL (MySQL, SQL Server, Oracle)",
+        "level": "",
+        "keywords": [
+          "test1",
+          "test2"
+        ]
+      },
+      {
+        "name": "HTML5 / CSS3",
+        "level": "",
+        "keywords": [
+          "test1",
+          "test2"
+        ]
+      },
+      {
+        "name": "Javascript / Typescript",
+        "level": "",
+        "keywords": [
+          "test1",
+          "test2"
+        ]
+      },
+      {
+        "name": "React",
+        "level": "",
+        "keywords": [
+          "test1",
+          "test2"
+        ]
+      },
+      {
+        "name": "Go",
+        "level": "",
+        "keywords": [
+          "test1",
+          "test2"
+        ]
+      },
+      {
+        "name": "Google Cloud (GCP)",
+        "level": "",
+        "keywords": [
+          "test1",
+          "test2"
+        ]
+      },
+      {
+        "name": "Google Workspace",
+        "level": "",
+        "keywords": [
+          "test1",
+          "test2"
+        ]
+      },
+      {
+        "name": "Git",
+        "level": "",
+        "keywords": [
+          "test1",
+          "test2"
+        ]
+      },
+      {
+        "name": "APIs",
+        "level": "",
+        "keywords": [
+          "test1",
+          "test2"
+        ]
+      },
+      {
+        "name": "Windows / Mac / Linux",
+        "level": "",
+        "keywords": [
+          "test1",
+          "test2"
+        ]
+      },
+      {
+        "name": "Photoshop / Lightroom",
+        "level": "",
+        "keywords": [
+          "test1",
+          "test2"
+        ]
+      }
+    ],
+    "interests": [{
+      "name": "Photography",
+      "summary": "I belong to a local club, have won awards in the local competitions, and have exhibited my work at the Auckland Art Festival. I enjoy photographing nature and macro",
+      "keywords": [
+        "Ferrets",
+        "Unicorns"
+      ]
+    },
+    {
+        "name": "Cycling",
+        "summary": "I enjoy being able to explore areas by bike and getting out in nature. The excercise is a bonus.",
+        "keywords": [
+          "Ferrets",
+          "Unicorns"
+        ]
+      }],
+    "references": [{
+      "name": "Jane Doe",
+      "reference": "Reference…"
+    }],
+    "projects": [{
+      "name": "Project",
+      "startDate": "2019-01-01",
+      "endDate": "2021-01-01",
+      "description": "Description...",
+      "highlights": [
+        "Won award at AIHacks 2016"
+      ],
+      "url": "https://project.com/"
+    }]
+  }

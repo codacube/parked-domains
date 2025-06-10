@@ -1,0 +1,195 @@
+---
+import { animate } from 'animejs';
+import ParticleTrail from './ParticleTrail.astro';
+---
+
+<div class="marquee-container">
+    <div class="marquee-track" id="marqueeTrack">
+        <h1 id="title" class="section-border title">Hi ... Jamie!</h1>
+    </div>
+</div>
+<!-- <ParticleTrail /> -->
+
+<script>
+    import {animate, JSAnimation} from 'animejs'
+
+    const marqueeTrack = document.getElementById('marqueeTrack');
+    if (!marqueeTrack) {
+        console.error("Missing marquee track element");
+        throw new Error("Missing marquee track element");
+    }
+
+    const baseText = marqueeTrack.children[0];
+
+  let animation:JSAnimation | null = null;
+
+  function buildMarquee() {
+    if (!marqueeTrack) return;
+
+    // Stop and reset previous animation
+    if (animation) animation.pause();
+    marqueeTrack.innerHTML = '';
+    marqueeTrack.appendChild(baseText.cloneNode(true));
+
+    // Clone until track is twice the window width
+    while (marqueeTrack.offsetWidth < window.innerWidth * 2) {
+      marqueeTrack.appendChild(baseText.cloneNode(true));
+    }
+
+    const totalWidth = marqueeTrack.offsetWidth / 2;
+
+    animation = animate("#marqueeTrack", {
+      translateX: [`0`, `-${totalWidth}px`],
+      duration: 10000,
+      easing: 'linear',
+      loop: true
+    });
+  }
+
+  window.addEventListener('load', buildMarquee);
+  let resizeTimeout: ReturnType<typeof setTimeout>;
+  window.addEventListener('resize', () => {
+    // Debounce resize to avoid excessive cloning
+    clearTimeout(resizeTimeout);
+    resizeTimeout = setTimeout(buildMarquee, 200);
+  });
+
+    // import { animate, stagger } from "animejs"
+    
+    // const text = "Hi ... Jamie!";
+    // const container = document.getElementById("title");
+    // let wormRunning = true;
+
+    // if (!container) {
+    //     console.error("Missing title element")
+    //     throw new Error("Missing title element");
+    // }
+
+    // // Create letters
+    // text.split("").forEach(char => {
+    //     const span = document.createElement("span");
+    //     span.className = "letter";
+    //     span.textContent = char;
+    //     container.appendChild(span);
+    // });
+
+    // const letters = document.querySelectorAll(".letter");
+
+    // // Layout sizes
+    // const screenWidth = window.innerWidth;
+    // const wordWidth = container.offsetWidth;
+    // const centerX = (screenWidth - wordWidth) / 2;
+
+    // // Start offscreen right
+    // container.style.left = `${screenWidth}px`;
+
+    // // --- 1. Move to center ---
+    // animate(container, {
+    //     left: `${centerX}px`,
+    //     duration: 4000,
+    //     easing: 'easeOutExpo',
+    //     complete: () => {
+    //         // --- 2. Stop worm and start float + color ---
+    //         wormRunning = false;
+
+    //     // Ease each letter back to Y=0
+    //     letters.forEach((el, i) => {
+    //         animate(el, {
+    //             translateY: 0,
+    //             duration: 600,
+    //             delay: i * 50,
+    //             easing: 'easeOutExpo'
+    //     });
+    // });
+
+
+    //     // // Float animation
+    //     // animate(container, {
+    //     //     translateY: [
+    //     //         { value: -10 },
+    //     //         { value: 10 }
+    //     //     ],
+    //     //     duration: 3000,
+    //     //     easing: 'easeInOutSine',
+    //     //     direction: 'alternate',
+    //     //     loop: true
+    //     // });
+
+    //     // // Color animation
+    //     // animate(letters, {
+    //     //     color: [
+    //     //         '#f00', '#0f0', '#00f', '#ff0', '#0ff', '#f0f', '#fff'
+    //     //     ],
+    //     //     duration: 4000,
+    //     //     easing: 'linear',
+    //     //     loop: true,
+    //     //     direction: 'alternate',
+    //     //     delay: stagger(100)
+    //     // });
+    // }
+    // });
+
+    // // --- 3. Worm effect (custom sine wave) ---
+    // let startTime: number | null = null;
+
+    // letters.forEach((letter, i) => {
+    //     animate(letter, {
+    //         duration: Infinity,
+    //         update: () => {
+    //             const now = performance.now();
+    //             if (!startTime) startTime = now;
+    //             const elapsed = now - startTime;
+
+    //             if (!wormRunning) return;
+
+    //             const phase = elapsed / 200 + i * 0.6;
+    //             const y = Math.sin(phase) * 20;
+    //             (letter as HTMLElement).style.transform = `translateY(${y}px)`;
+    //         }
+    //     })
+    // })
+</script>
+
+<style>
+/* Requires a licence - https://djr.com/fit */
+	@font-face {
+		font-family: 'Fit Variable';
+		font-style: normal;
+		font-weight: 700;
+		src: url('/fonts/FitVariable-VF.woff') format('woff');
+		font-display: swap;
+		text-rendering: optimizelegibility;
+	}
+
+    .marquee-container {
+        width: 100%;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+    }
+
+    .marquee-track {
+      display: flex;
+      white-space: nowrap;
+      will-change: transform;
+    }
+
+    .title {
+        font-family: 'Fit Variable', system-ui, sans-serif;
+        color: var(--primary);
+        font-size: 15rem;
+        text-align: center;
+    }
+
+    .letter {
+      display: inline-block;
+      padding: 0 5px;
+    }
+    
+    @media screen and (max-width: 600px) {
+        h1 {
+        font-size: 1.5rem;
+        margin-top: 10px;
+        }
+    }
+</style>
