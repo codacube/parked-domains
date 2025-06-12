@@ -1,0 +1,61 @@
+---
+//import { onMount } from 'astro/client';
+// import {animate} from 'animejs';
+
+export interface Props {
+  text: string;
+  direction?: 'left' | 'right';
+  repeat?: boolean;
+}
+
+const { text, direction = 'left', repeat = true } = Astro.props;
+---
+
+<style>
+.scrolling-container {
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  width: 100%;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.scrolling-text {
+  display: inline-block;
+  padding-right: 2rem;
+  will-change: transform;
+}
+</style>
+
+<div class="scrolling-container" id="scroll-wrap">
+  <div id="scroll-text" class="scrolling-text" data-direction={direction}>
+    {Array(repeat ? 20 : 1).fill(text).join(' — ')}
+  </div>
+</div>
+
+<script>
+  import { animate } from 'animejs';
+  const direction = document.getElementById('scroll-text')?.dataset.text || 'right';
+  console.log("Direction: ", direction);
+
+  const container = document.getElementById('scroll-wrap');
+  const textEl = document.getElementById('scroll-text');
+
+  if (container && textEl) {
+    const animateScroll = () => {
+      const distance = textEl.offsetWidth;
+      textEl.style.transform = `translateX(${direction === 'left' ? 0 : -distance}px)`;
+
+      animate(textEl,{
+        translateX: direction === 'left' ? -distance : 0,
+        duration: (distance / 100) * 1000, // ~100px per second
+        easing: 'linear',
+        loop: true,
+      });
+    };
+
+    animateScroll();
+  }
+</script>

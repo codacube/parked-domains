@@ -1,0 +1,122 @@
+<div class="h-full max-width flex flex-col items-center justify-center">
+    <div id="trackLeft" class="marquee-track">
+        <span class="title">Hi&nbsp;Hi&nbsp;Hi&nbsp;Hi&nbsp;Hi&nbsp;</span>
+    </div>
+    <div class="marquee-track w-full">
+        <p class="title">Jamie</p>
+    </div>
+    <div class="marquee-track w-full">
+        <p class="title">Hi</p>
+    </div>
+</div>
+
+<script>
+    import {waapi, animate, JSAnimation, stagger, utils} from 'animejs'
+
+    const marqueeTrack = document.getElementById('trackLeft')
+    console.log("1. marqueeTrack: ", marqueeTrack)
+    if (!marqueeTrack) {
+        console.error("Missing marquee track element");
+        throw new Error("Missing marquee track element");
+    }
+    const baseText = marqueeTrack.children[0];
+    console.log("2. baseText: ", baseText)
+
+    let animation: JSAnimation | null = null
+
+    function buildMarquee() {
+        console.log("0")
+        if (!marqueeTrack) {
+            console.error("Missing marquee track element");
+            throw new Error("Missing marquee track element");
+        }
+
+        if (animation) animation.pause()
+        marqueeTrack.innerHTML = ""
+        console.log("1")
+        marqueeTrack.appendChild(baseText.cloneNode(true))
+        console.log("2")
+
+        console.log("marqueeTrack: ", marqueeTrack.offsetWidth)
+        console.log("window.innerWidth: ", window.innerWidth)
+
+        // Clone until track is twice the window width
+        let i = 0
+        let j = window.innerWidth * 2
+        while (marqueeTrack.offsetWidth < j) {
+            console.log("marqueeTrack: ", marqueeTrack.offsetWidth)
+            console.log("window.innerWidth: ", window.innerWidth * 2)
+            
+            marqueeTrack.appendChild(baseText.cloneNode(true))
+            
+            console.log("Cloned text element: ", baseText)
+            console.log("marqueeTrack children: ", marqueeTrack.children.length)
+            console.log("marqueeTrack: ", marqueeTrack)
+            console.log("i: ", i)
+            i++
+            if (i > 100) {
+                console.warn("Too many clones, stopping to prevent infinite loop")
+                break
+            }
+            console.log("is over: ", marqueeTrack.offsetWidth >= (window.innerWidth * 2))
+            console.log("is type of: ", typeof marqueeTrack.offsetWidth)
+            console.log("is typeof window.innerWidth: ", typeof (window.innerWidth * 2))
+        }
+
+        const totalWidth = marqueeTrack.offsetWidth / 2
+        console.log("totalWidth: ", totalWidth)
+
+        animation = animate('#trackLeft', {
+            translateX: [`-${totalWidth}px`, `16px`],
+            duration: 100000,
+            easing: 'linear',
+            loop: true  
+        })
+    }
+    
+    window.addEventListener('load', buildMarquee)
+    // window.addEventListener('resize', () => {
+    //     // Debounce resize to avoid excessive cloning
+    //     clearTimeout(window._resizeTimeout)
+    //     window._resizeTimeout = setTimeout(buildMarquee, 200)
+    // })
+</script>
+
+<style>
+/* Requires a licence - https://djr.com/fit */
+	@font-face {
+		font-family: 'Fit Variable';
+		font-style: normal;
+		font-weight: 700;
+		src: url('/fonts/FitVariable-VF.woff') format('woff');
+		font-display: swap;
+		text-rendering: optimizelegibility;
+	}
+
+    .marquee-container {
+        width: 100%;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+    }
+
+    .marquee-track {
+      display: flex;
+      white-space: nowrap;
+      will-change: transform;
+    }
+
+    .title {
+        font-family: 'Fit Variable', system-ui, sans-serif;
+        color: #32BED9;
+        font-size: 5rem;
+        /* text-align: center; */
+    }
+  
+    @media screen and (max-width: 600px) {
+        h1 {
+        font-size: 1.5rem;
+        margin-top: 10px;
+        }
+    }
+</style>

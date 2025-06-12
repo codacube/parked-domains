@@ -1,0 +1,44 @@
+{
+    "basics":
+    {
+      "name": "Person Name",
+      "label": "Title",
+      "image": "",
+      "email": "hey@myemail.com",
+      "phone": "555 6666",
+      "url": "https://mywebsite.com",
+      "summary": "Summary goes in here",
+      "location": {
+        "address": "-",
+        "postalCode": "90210",
+        "city": "Acity",
+        "countryCode": "USA",
+        "region": "Aregion"
+      },
+      "profiles": [{
+        "network": "LinkedIn",
+        "username": "linkedinusername",
+        "url": "https://linkedin.com/linkedinusername"
+      },
+      {
+        "network": "Github",
+        "username": "githubusername",
+        "url": "https://github.com/githubusername"
+      }]
+    },
+	"work":
+	[
+		{
+			"name": "workplace 1",
+			"position": "office worker",
+			"startDate": "1998-12-01",
+			"endDate": "1999-12-01"
+		},
+		{
+			"name": "workplace 2",
+			"position": "office worker",
+			"startDate": "2000-12-01",
+			"endDate": "2000-12-01"
+		}
+	]
+}
