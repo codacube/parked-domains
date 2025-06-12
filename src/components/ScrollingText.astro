@@ -42,12 +42,12 @@ const id = crypto.randomUUID(); // ensures uniqueness per instance
 
 <div class="scrolling-container" id=`scroll-wrap-${id}` data-text={text} data-direction={direction} data-repeat={repeat}>
   <div class="scrolling-text" >
-    {Array(repeat ? 20 : 1).fill(text).join(' ')}
+    <span>{Array(repeat ? 20 : 1).fill(text).join(' ')}</span>
   </div>
 </div>
 
 <script>
-    import { animate } from 'animejs';
+    import { animate, waapi, stagger } from 'animejs';
 
     document.querySelectorAll('[id^="scroll-wrap-"]').forEach(container => {
         const textEl = container.querySelector('.scrolling-text');
@@ -67,6 +67,17 @@ const id = crypto.randomUUID(); // ensures uniqueness per instance
             duration: (distance / 1000) * 100000,
             easing: 'linear',
             loop: repeat,
+        });
+        waapi.animate('span', {
+            // color: ['#f00', '#0f0', '#00f', '#ff0', '#0ff', '#f0f', '#fff'],
+            color: ['var(--col1)', 'var(--col2)', 'var(--col3)'],
+            // color: ['#000', '#fff'],
+            duration: 4000,
+            easing: 'linear',
+            loop: true,
+            reverse: direction === 'left' ? true : false,
+            delay: stagger(100),
+            ease: 'inOut(4)'
         });
     });
 
