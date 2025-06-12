@@ -1,6 +1,6 @@
 ---
 import Container from "./Container.astro";
-// import Hero2 from "./Hero2.astro"
+import Hero from "./Hero.astro"
 import Navbar from "./Navbar.astro";
 import ScrollingText from "./ScrollingText.astro";
 
@@ -16,15 +16,10 @@ const menu = [
   <div class="max-width py-6 bg-[var(--col3)]">
     <div class="max-width py-6 bg-[var(--col2)] inner-shadow-box">
       <div class="max-width py-6 bg-[var(--col1)] inner-shadow-box">
-        <div>
-          <ScrollingText text="Hi&nbsp;Hi&nbsp;Hi&nbsp;Hi&nbsp;Hi&nbsp;" direction="left" repeat={true} />
-        </div>
-        <div>
+          <!-- <ScrollingText text="Hi&nbsp;Hi&nbsp;Hi&nbsp;Hi&nbsp;Hi&nbsp;" direction="left" repeat={true} />
           <ScrollingText text="Jamie&nbsp;Jamie&nbsp;Jamie&nbsp;Jamie&nbsp;" direction="right" repeat={true} />
-        </div>
-        <div>
-          <ScrollingText text="Hi&nbsp;Hi&nbsp;Hi&nbsp;Hi&nbsp;Hi&nbsp;" direction="left" repeat={true} />
-        </div>
+          <ScrollingText text="Hi&nbsp;Hi&nbsp;Hi&nbsp;Hi&nbsp;Hi&nbsp;" direction="left" repeat={true} /> -->
+          <Hero />
       </div>
     </div>
   </div>

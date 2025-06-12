@@ -1,6 +1,6 @@
 ---
 //import { onMount } from 'astro/client';
-// import {animate} from 'animejs';
+//import {animate} from 'animejs';
 
 export interface Props {
   text: string;
@@ -9,53 +9,90 @@ export interface Props {
 }
 
 const { text, direction = 'left', repeat = true } = Astro.props;
+const id = crypto.randomUUID(); // ensures uniqueness per instance
 ---
 
 <style>
+	@font-face {
+		font-family: 'Fit Variable';
+		font-style: normal;
+		font-weight: 700;
+		src: url('/fonts/FitVariable-VF.woff') format('woff');
+		font-display: swap;
+		text-rendering: optimizelegibility;
+	}
+
 .scrolling-container {
   overflow: hidden;
   white-space: nowrap;
   position: relative;
   width: 100%;
-  height: 2.5rem;
-  display: flex;
-  align-items: center;
+  height: 5.5rem;
 }
 
 .scrolling-text {
   display: inline-block;
-  padding-right: 2rem;
+  padding: 0 2rem;
   will-change: transform;
+  font-family: 'Fit Variable', system-ui, sans-serif;
+  color: #32BED9;
+  font-size: 5rem;
 }
 </style>
 
-<div class="scrolling-container" id="scroll-wrap">
-  <div id="scroll-text" class="scrolling-text" data-direction={direction}>
-    {Array(repeat ? 20 : 1).fill(text).join(' — ')}
+<div class="scrolling-container" id=`scroll-wrap-${id}` data-text={text} data-direction={direction} data-repeat={repeat}>
+  <div class="scrolling-text" >
+    {Array(repeat ? 20 : 1).fill(text).join(' ')}
   </div>
 </div>
 
 <script>
-  import { animate } from 'animejs';
-  const direction = document.getElementById('scroll-text')?.dataset.text || 'right';
-  console.log("Direction: ", direction);
+    import { animate } from 'animejs';
 
-  const container = document.getElementById('scroll-wrap');
-  const textEl = document.getElementById('scroll-text');
+    document.querySelectorAll('[id^="scroll-wrap-"]').forEach(container => {
+        const textEl = container.querySelector('.scrolling-text');
+        if (!textEl) {
+            console.warn('No text element found in container:', container);
+            return;
+        }
 
-  if (container && textEl) {
-    const animateScroll = () => {
-      const distance = textEl.offsetWidth;
-      textEl.style.transform = `translateX(${direction === 'left' ? 0 : -distance}px)`;
+        const direction = (container as HTMLElement)?.dataset.direction || 'left';
+        const repeat = (container as HTMLElement)?.dataset.repeat === 'true';
+        const distance = (textEl as HTMLElement).offsetWidth;
 
-      animate(textEl,{
-        translateX: direction === 'left' ? -distance : 0,
-        duration: (distance / 100) * 1000, // ~100px per second
-        easing: 'linear',
-        loop: true,
-      });
-    };
+        (textEl as HTMLElement).style.transform = `translateX(${direction === 'left' ? 0 : -distance}px)`;
 
-    animateScroll();
-  }
+        animate(textEl, {
+            translateX: direction === 'left' ? -distance : 0,
+            duration: (distance / 1000) * 100000,
+            easing: 'linear',
+            loop: repeat,
+        });
+    });
+
+//   const direction = document.getElementById('scroll-text')?.dataset.text || 'right';
+//   const id = document.getElementById('scroll-text')?.dataset.id || '1';
+//   console.log("Direction: ", direction);
+
+//   const container = document.getElementById(`scroll-wrap-${id}`);
+//   const textEl = document.getElementById(`scroll-text-${id}`);
+//   console.log(`Container ${id}: ${container}`);
+//   console.log(`Text Element ${id}: ${textEl}`);
+
+//   if (container && textEl) {
+//     // animateScroll()  {
+//       const distance = textEl.offsetWidth;
+//       textEl.style.transform = `translateX(${direction === 'left' ? 0 : -distance}px)`;
+//     console.log("textEl", textEl);
+//       animate(textEl,
+//       {
+//         translateX: direction === 'left' ? -distance : 0,
+//         duration: (distance / 100) * 1000, // ~100px per second
+//         easing: 'linear',
+//         loop: true,
+//       });
+//     // };
+
+//     //animateScroll();
+//   }
 </script>
