@@ -42,7 +42,7 @@ const id = crypto.randomUUID(); // ensures uniqueness per instance
 
 <div class="scrolling-container" id=`scroll-wrap-${id}` data-text={text} data-direction={direction} data-repeat={repeat}>
   <div class="scrolling-text" >
-    <span>{Array(repeat ? 20 : 1).fill(text).join(' ')}</span>
+    <span class="bob-test">{Array(repeat ? 20 : 1).fill(text).join(' ')}</span>
   </div>
 </div>
 
@@ -68,10 +68,10 @@ const id = crypto.randomUUID(); // ensures uniqueness per instance
             easing: 'linear',
             loop: repeat,
         });
-        waapi.animate('span', {
+        animate(".bob-test", {
             // color: ['#f00', '#0f0', '#00f', '#ff0', '#0ff', '#f0f', '#fff'],
-            color: ['var(--col1)', 'var(--col2)', 'var(--col3)'],
-            // color: ['#000', '#fff'],
+            // color: ['var(--col2)', 'var(--col3)'],
+            color: ['#000', '#fff'],
             duration: 4000,
             easing: 'linear',
             loop: true,
