@@ -27,22 +27,22 @@ const id = crypto.randomUUID(); // ensures uniqueness per instance
   white-space: nowrap;
   position: relative;
   width: 100%;
-  height: 5.5rem;
+  /* height: 5.5rem; */
 }
 
 .scrolling-text {
   display: inline-block;
   padding: 0 2rem;
   will-change: transform;
-  font-family: 'Fit Variable', system-ui, sans-serif;
-  color: #32BED9;
-  font-size: 5rem;
+  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif, system-ui, sans-serif;
+  color: var(--c64ScreenText);
+  font-size: 2rem;
 }
 </style>
 
 <div class="scrolling-container" id=`scroll-wrap-${id}` data-text={text} data-direction={direction} data-repeat={repeat}>
   <div class="scrolling-text" >
-    <span class="bob-test">{Array(repeat ? 20 : 1).fill(text).join(' ')}</span>
+    {Array(repeat ? 20 : 1).fill(text).join(' ')}
   </div>
 </div>
 
@@ -68,17 +68,17 @@ const id = crypto.randomUUID(); // ensures uniqueness per instance
             easing: 'linear',
             loop: repeat,
         });
-        animate(".bob-test", {
-            // color: ['#f00', '#0f0', '#00f', '#ff0', '#0ff', '#f0f', '#fff'],
-            // color: ['var(--col2)', 'var(--col3)'],
-            color: ['#000', '#fff'],
-            duration: 4000,
-            easing: 'linear',
-            loop: true,
-            reverse: direction === 'left' ? true : false,
-            delay: stagger(100),
-            ease: 'inOut(4)'
-        });
+        //  waapi.animate(".scrolling-text", {
+        //     // color: ['#f00', '#0f0', '#00f', '#ff0', '#0ff', '#f0f', '#fff'],
+        //     color: ['var(--col2)', 'var(--col3)'],
+        //     // color: ['#000', '#fff'],
+        //     duration: 4000,
+        //     easing: 'linear',
+        //     loop: repeat,
+        //     reverse: true,
+        //     // delay: stagger(100),
+        //     ease: 'inOut(4)'
+        // });
     });
 
 //   const direction = document.getElementById('scroll-text')?.dataset.text || 'right';

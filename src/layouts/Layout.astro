@@ -27,8 +27,8 @@ import "../styles/global.css"
 			crossorigin="anonymous"
 		/> -->
 	</head>
-	<body>
-		<div class="max-width p-4 bg-black min-h-screen">
+	<body class="min-h-screen">
+		<div class="max-width p-4 bg-black max-height">
 			<Header />
 			<slot />
 			<!-- <Footer /> -->
@@ -62,5 +62,10 @@ import "../styles/global.css"
 		--col1: #329DD9;
 		--col2: #D848BC;
 		--col3: #F99F12;
+		--col4: #32BED9; /* my own, added */
+
+		--c64ScreenBG: #40318D;
+		--c64ScreenText: #6FC3FF;
+		--c64Border: #24188E;
 	}
 </style>

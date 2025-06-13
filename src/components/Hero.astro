@@ -2,7 +2,6 @@
 import { animate } from 'animejs';
 ---
 
-
 <div class="h-full w-full section-border">
   <h1 id="title" class="title flex align-center justify-center">
     <span>H</span>
@@ -55,6 +54,7 @@ import { animate } from 'animejs';
       // alternate: true,
       // reversed: true,
     })
+    // TODO: This needs to target a specific class or ID
     waapi.animate('span', {
       // color: ['#f00', '#0f0', '#00f', '#ff0', '#0ff', '#f0f', '#fff'],
       color: ['var(--col1)', 'var(--col2)', 'var(--col3)'],

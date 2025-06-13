@@ -201,7 +201,8 @@ const ResumeSchema = z.object({
 /* --- */
 
 const cvBasics = defineCollection({
-  loader: file("src/data/cv/resume2.json", { parser: (text) => JSON.parse(text).basics })
+  loader: file("src/data/cv/resume2.json",
+    { parser: (text) => JSON.parse(text).basics })
 })
 
 

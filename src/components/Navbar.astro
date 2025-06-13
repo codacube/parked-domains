@@ -3,28 +3,29 @@ import Container from './Container.astro';
 const { menu } = Astro.props;
 ---
 
-<nav class="nav">
-    <Container>
-        <div class="nav-container">
+<nav class="mx-auto flex justify-center items-center">
+    <!-- <Container> -->
+        <div class="nav-container mx-auto rounded-full">
         <!-- <div>
             <a href="/"><img src="/images/ASTRA.svg" alt="Astra logo"/></a>
         </div> -->
-        <ul class="nav-items">
+        <ul class="nav-items mx-10 ">
             {
                 menu.map((item: any) => (
                     <li>
-                        <a href="">{item.name}</a>
+                        <a href="" class="uppercase">{item.name}</a>
                     </li>
                 ))
             }
         </ul>
         </div>
-    </Container>
+    <!-- </Container> -->
 </nav>
 
 <style>
     nav {
-    background: var(--secondary);
+    /* background: var(--secondary); */
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
 
     img {
       height: 20px;
@@ -33,20 +34,22 @@ const { menu } = Astro.props;
     .nav-container {
       display: flex;
       padding: 24px 0;
-      justify-content: space-between;
+      justify-content: center;
       align-items: center;
+      background-color: var(--c64ScreenText);
 
       .nav-items {
         list-style-type: none;
         display: flex;
         gap: 24px;
-        border-bottom: 1px solid var(--col2);
-        width: 100%;
+        /* border-bottom: 1px solid var(--col2); */
+        /* width: 100%; */
+        
 
         a {
           text-decoration: none;
-          color: var(--dark);
-          font-size: 18px;
+          color: var(--c64ScreenBG);
+          font-size: 2rem;
         }
       }
 
