@@ -1,20 +1,10 @@
 ---
-import Container from "./Container.astro";
-import Hero from "./Hero.astro"
-import Navbar from "./Navbar.astro";
-import ScrollingText from "./ScrollingText.astro";
 
-const menu = [
-  // { name: "Projects", href: "/projects" },
-  { name: "Blog", href: "/blog" },
-  { name: "CV", href: "/cv" },
-  { name: "Contact", href: "/contact" },
-];
 ---
 
-<header id="header-container" class="h-full w-full bg-amber-400 absolute">
+<div id="background-container" class="inset-0 z-0 bg-[var(--c64ScreenBG)] absolute opacity-10">
   
-</header>
+</div>
 
 <style>
     /* .text-container {
@@ -41,7 +31,7 @@ const menu = [
     import { animate, utils } from 'animejs';
 
     const colors = ["#FF5733", "#33FF57", "#3357FF", "#FF33A5", "#F1C40F"];
-    const container = document.getElementById("header-container");
+    const container = document.getElementById("background-container");
 
     function createTextElement(text: string, x: number, y: number, color: string) {
         if (!container) {
