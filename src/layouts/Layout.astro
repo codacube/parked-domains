@@ -1,5 +1,5 @@
 ---
-import Header from "../components/Header.astro"
+import Header from "../components/welcome-v2/Header.astro"
 import Footer from "../components/Footer.astro"
 import "../styles/global.css"
 ---
@@ -28,7 +28,7 @@ import "../styles/global.css"
 		/> -->
 	</head>
 	<body>
-		<div class="min-h-screen w-screen p-4 bg-black h-screen">
+		<div class="min-h-screen w-screen h-screen p-1 bg-black">
 			<Header />
 			<slot />
 			<!-- <Footer /> -->
@@ -67,5 +67,28 @@ import "../styles/global.css"
 		--c64ScreenBG: #40318D;
 		--c64ScreenText: #6FC3FF;
 		--c64Border: #24188E;
-	}
+
+		--set1-col1: #039382;
+		--set1-col2: #E3AA2C;
+		--set1-col3: #0072E9;
+		
+		--set2-col1: #E42C20;
+		--set2-col2: #4EAADB;
+		--set2-col3: #4E6E23;
+
+		--set3-col1: #252525;
+		--set3-col2: #60CBFF;
+		--set3-col3: #3664F4;
+		--set3-col4: #E85353;
+
+		--set4-col1: #C2E7C9;
+		--set4-col2: #F2AC20;
+		--set4-col3: #4265D6;
+		--set4-col4: #293855;
+
+		--set5-col1: #D3A645;
+		--set5-col2: #E75C31;
+		--set5-col3: #1976B9;
+		
+	}	
 </style>
