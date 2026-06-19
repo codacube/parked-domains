@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <title>Domain is parked</title>
+    <style>
+      /* 1. Reset defaults and force layout to fill the viewport exactly */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        height: 100%;
+        width: 100%;
+        overflow: hidden; /* Strictly prevents any accidental scrollbars */
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+        background-color: #f8f9fa;
+        color: #333;
+      }
+
+      @font-face {
+        font-family: "BubbelzGraffiti";
+        font-style: normal;
+        font-weight: normal;
+        src: url("fonts/BubblezGraffiti-Regular.ttf") format("truetype");
+        /* font-display: swap; */
+        /* text-rendering: optimizelegibility; */
+      }
+
+      /* 2. Create the vertical Flexbox wrapper */
+      .wrapper {
+        display: flex;
+        flex-direction: column;
+        height: 100vh; /* Exactly 100% of the viewport height */
+        width: 100vw; /* Exactly 100% of the viewport width */
+      }
+
+      /* 3. Header / Logo styling */
+      header {
+        padding: 20px;
+        background-color: #ffffff;
+        border-bottom: 1px solid #eaeaea;
+      }
+
+      .logo {
+        font-weight: 700;
+        font-size: 1.25rem;
+        color: #0070f3;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .title {
+        font-family: "BubbelzGraffiti", system-ui, sans-serif;
+        color: var(--primary);
+        font-size: 15rem;
+        text-align: center;
+      }
+
+      .title1 {
+        font-family: "Fit Variable", system-ui, sans-serif;
+        color: var(--primary);
+        font-size: 15rem;
+        text-align: center;
+      }
+
+      /* span {
+        opacity: 0;
+        scale: 0.5;
+      } */
+
+      /* 4. Main content centered vertically and horizontally */
+      main {
+        flex: 1; /* Automatically expands to fill all leftover vertical space */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px;
+        text-align: center;
+      }
+
+      .centered-text {
+        max-width: 600px;
+      }
+
+      .centered-text h1 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        color: #111;
+      }
+
+      .centered-text p {
+        font-size: 1.1rem;
+        color: #666;
+        line-height: 1.5;
+      }
+
+      /* 5. Footer styling stays locked at the bottom */
+      footer {
+        padding: 15px 20px;
+        background-color: #ffffff;
+        border-top: 1px solid #eaeaea;
+        text-align: center;
+        font-size: 0.85rem;
+        color: #888;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <header>
+        <div class="logo">MyLogo</div>
+      </header>
+
+      <main>
+        <div class="centered-text">
+          <p>This domain is</p>
+          <div id="title" class="pt-20 title flex align-center justify-center">
+            <span>p</span>
+            <span>a</span>
+            <span>r</span>
+            <span>k</span>
+            <span>e</span>
+            <span>d</span>
+          </div>
+        </div>
+      </main>
+
+      <footer>
+        <p>&copy; 2026 Your Company. All rights reserved.</p>
+      </footer>
+    </div>
+  </body>
+</html>
+
+<script>
+  import {waapi, animate, JSAnimation, stagger, utils} from 'animejs'
+
+    // TODO: Not needed?
+    const spanElements = utils.$('span')
+    console.log(spanElements)
+
+    waapi.animate('span', {
+      scale: [.5, 1.2, 1],
+      opacity: [0, 1, 1],
+      delay: stagger(100),
+      duration: 600,
+      loop: false,
+    //   alternate: true,
+      // reversed: true,
+      ease: 'inOut(2)'
+    })
+
+    // Animate the span elements to move up and down
+    waapi.animate('span', {
+      translateY: `-4rem`,
+      delay: stagger(100),
+      duration: 1000,
+      loop: true,
+      alternate: true,
+      // reversed: true,
+      ease: 'inOut(2)'
+    })
+
+    // Animate the title container to move left and right
+    animate('#title-container', {
+      translateX: [
+        { to: '-2rem', duration: 3000, easing: 'inOut(2)' },
+        { to: '0rem', duration: 3000, easing: 'inOut(2)' }, // Return to center
+        { to: '2rem', duration: 3000, easing: 'intOut(2)' },
+        { to: '0rem', duration: 3000, easing: 'inOut(2)' } // Return to center
+      ],
+      delay: 3000,
+      loop: true,
+      loopDelay: 3000,
+      // alternate: true,
+      // reversed: true,
+      easing: 'linear'
+    })
+
+    // Animate the span elements to change color
+    // TODO: This needs to target a specific class or ID
+    waapi.animate('span', {
+      // color: ['#f00', '#0f0', '#00f', '#ff0', '#0ff', '#f0f', '#fff'],
+      color: ['var(--col1)', 'var(--col2)', 'var(--col3)'],
+      // color: ['#000', '#fff'],
+      duration: 4000,
+      easing: 'linear',
+      loop: true,
+      // reverse: true,
+      delay: stagger(100),
+      ease: 'inOut(4)'
+    });
+
+    function createCloud(container: HTMLElement | null) {
+        if (!container) {
+            console.error("Container not found");
+            return;
+        }
+
+        const x = Math.random() * (window.innerWidth - 200); // 200 is the width of the cloud
+        const y = Math.random() * (window.innerHeight - 200); // 200 is the height of the cloud
+        const zIndex = Math.floor(Math.random() * 10); // Random z-index for layering
+
+        const cloud = document.createElement("div")
+        cloud.classList = "w-20 h-20 bg-white absolute rounded-xl border-4 border-black opacity-10 shadow-lg";
+        cloud.style.left = `${x}px`
+        cloud.style.top = `${y}px`;
+        cloud.style.zIndex = `${zIndex}`; // Set z-index for layering
+
+        if (!cloud) {
+            console.error("Cloud not found");
+            return;
+        }
+
+        container.appendChild(cloud);
+
+        animate(cloud,{
+            // translateX: [
+            //     { value: -100, duration: 1000, easing: 'easeInOutQuad' },
+            //     { value: 0, duration: 1000, easing: 'easeInOutQuad' }
+            // ],
+            translateX: utils.random(-10, 10),
+            translateY: utils.random(-10, 10),
+            rotate: utils.random(-15, 15),
+            loop: true,
+            alternate: true,
+            duration: 3000,
+            easing: 'easeInOutSine'
+        });
+    }
+
+    const container = document.getElementById("welcome-container");
+    for (let i = 0; i < 10; i++) {
+        createCloud(container);
+    }
+</script>
