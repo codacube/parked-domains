@@ -1,3 +1,5 @@
+.vscode
+
 # build output
 dist/
 
@@ -19,9 +21,6 @@ pnpm-debug.log*
 
 # macOS-specific files
 .DS_Store
-
-# jetbrains setting folder
-.idea/
 
 # Don't document to do list - might contain sensitive information
 TODO.md
