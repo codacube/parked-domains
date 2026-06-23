@@ -26,7 +26,7 @@
         font-family:
           -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
           Arial, sans-serif;
-        background-color: #f8f9fa;
+        background-color: #60a5fa;
         color: #333;
       }
 
@@ -62,13 +62,23 @@
         letter-spacing: 1px;
       }
 
-      .title {
+      #title-intro {
+        font-size: 1.5rem;
+        margin-bottom: 3rem;
+        color: #111;
+      }
+
+      #title-container {
         font-family: "BubbelzGraffiti", system-ui, sans-serif;
         color: var(--primary);
         font-size: 8rem; /* 128px */
         line-height: 1;
         text-align: center;
         white-space: nowrap;
+        /* background-color: #2563eb; */
+        /* color: rgb(37, 99, 235); */
+        display: flex;
+        z-index: 10;
       }
 
       .title1 {
@@ -128,8 +138,8 @@
 
       <main>
         <div class="centered-text">
-          <p>This domain is</p>
-          <div id="title" class="pt-20 title flex align-center justify-center">
+          <p id="title-intro">This domain is</p>
+          <div id="title-container">
             <span>p</span>
             <span>a</span>
             <span>r</span>
@@ -145,108 +155,60 @@
       </footer>
     </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/animejs/dist/bundles/anime.umd.min.js"></script>
     <script>
-      import {waapi, animate, JSAnimation, stagger, utils} from 'animejs'
+      const { animate, waapi, JSAnimation, stagger, utils } = anime;
 
-        // TODO: Not needed?
-        const spanElements = utils.$('span')
-        console.log(spanElements)
+      const spanElements = utils.$("#title-container span");
 
-        waapi.animate('span', {
-          scale: [.5, 1.2, 1],
-          opacity: [0, 1, 1],
-          delay: stagger(100),
-          duration: 600,
-          loop: false,
-        //   alternate: true,
-          // reversed: true,
-          ease: 'inOut(2)'
-        })
+      // Pop into view with scaling and fading
+      waapi.animate(spanElements, {
+        scale: [0.5, 1.2, 1],
+        opacity: [0, 1, 1],
+        delay: stagger(100),
+        duration: 600,
+        loop: false,
+        ease: "inOut(2)",
+      });
 
-        // Animate the span elements to move up and down
-        waapi.animate('span', {
-          translateY: `-4rem`,
-          delay: stagger(100),
-          duration: 1000,
-          loop: true,
-          alternate: true,
-          // reversed: true,
-          ease: 'inOut(2)'
-        })
+      // Animate the span elements to move up and down
+      waapi.animate(spanElements, {
+        translateY: `-4rem`,
+        delay: stagger(100),
+        duration: 1000,
+        loop: true,
+        alternate: true,
+        reversed: true,
+        ease: "inOut(2)",
+      });
 
-        // Animate the title container to move left and right
-        animate('#title-container', {
-          translateX: [
-            { to: '-2rem', duration: 3000, easing: 'inOut(2)' },
-            { to: '0rem', duration: 3000, easing: 'inOut(2)' }, // Return to center
-            { to: '2rem', duration: 3000, easing: 'intOut(2)' },
-            { to: '0rem', duration: 3000, easing: 'inOut(2)' } // Return to center
-          ],
-          delay: 3000,
-          loop: true,
-          loopDelay: 3000,
-          // alternate: true,
-          // reversed: true,
-          easing: 'linear'
-        })
+      // Animate the title container to move left and right
+      animate("#title-container", {
+        translateX: [
+          { to: "-2rem", duration: 3000, easing: "inOut(2)" },
+          { to: "0rem", duration: 3000, easing: "inOut(2)" }, // Return to center
+          { to: "2rem", duration: 3000, easing: "intOut(2)" },
+          { to: "0rem", duration: 3000, easing: "inOut(2)" }, // Return to center
+        ],
+        delay: 3000,
+        loop: true,
+        // alternate: true,
+        // reversed: true,
+        loopDelay: 3000,
+        easing: "linear",
+      });
 
-        // Animate the span elements to change color
-        // TODO: This needs to target a specific class or ID
-        waapi.animate('span', {
-          // color: ['#f00', '#0f0', '#00f', '#ff0', '#0ff', '#f0f', '#fff'],
-          color: ['var(--col1)', 'var(--col2)', 'var(--col3)'],
-          // color: ['#000', '#fff'],
-          duration: 4000,
-          easing: 'linear',
-          loop: true,
-          // reverse: true,
-          delay: stagger(100),
-          ease: 'inOut(4)'
-        });
-
-        function createCloud(container: HTMLElement | null) {
-            if (!container) {
-                console.error("Container not found");
-                return;
-            }
-
-            const x = Math.random() * (window.innerWidth - 200); // 200 is the width of the cloud
-            const y = Math.random() * (window.innerHeight - 200); // 200 is the height of the cloud
-            const zIndex = Math.floor(Math.random() * 10); // Random z-index for layering
-
-            const cloud = document.createElement("div")
-            cloud.classList = "w-20 h-20 bg-white absolute rounded-xl border-4 border-black opacity-10 shadow-lg";
-            cloud.style.left = `${x}px`
-            cloud.style.top = `${y}px`;
-            cloud.style.zIndex = `${zIndex}`; // Set z-index for layering
-
-            if (!cloud) {
-                console.error("Cloud not found");
-                return;
-            }
-
-            container.appendChild(cloud);
-
-            animate(cloud,{
-                // translateX: [
-                //     { value: -100, duration: 1000, easing: 'easeInOutQuad' },
-                //     { value: 0, duration: 1000, easing: 'easeInOutQuad' }
-                // ],
-                translateX: utils.random(-10, 10),
-                translateY: utils.random(-10, 10),
-                rotate: utils.random(-15, 15),
-                loop: true,
-                alternate: true,
-                duration: 3000,
-                easing: 'easeInOutSine'
-            });
-        }
-
-        const container = document.getElementById("welcome-container");
-        for (let i = 0; i < 10; i++) {
-            createCloud(container);
-        }
+      // Animate the span elements to change color
+      waapi.animate(spanElements, {
+        color: ["#0070f3", "#329DD9", "#D848BC", "#F99F12"],
+        duration: 4000,
+        easing: "linear",
+        loop: true,
+        reverse: true,
+        alternate: true,
+        delay: stagger(100),
+        ease: "inOut(4)",
+      });
     </script>
   </body>
 </html>
