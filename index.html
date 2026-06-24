@@ -138,15 +138,8 @@
 
       <main>
         <div class="centered-text">
-          <p id="title-intro">This domain is</p>
-          <div id="title-container">
-            <span>p</span>
-            <span>a</span>
-            <span>r</span>
-            <span>k</span>
-            <span>e</span>
-            <span>d</span>
-          </div>
+          <h1 id="title-intro">This domain is</h1>
+          <h2 id="title-container">parked</h2>
         </div>
       </main>
 
@@ -157,33 +150,95 @@
 
     <script src="https://cdn.jsdelivr.net/npm/animejs/dist/bundles/anime.umd.min.js"></script>
     <script>
-      const { animate, waapi, JSAnimation, stagger, utils } = anime;
+      // import {
+      //   animate,
+      //   waapi,
+      //   JSAnimation,
+      //   stagger,
+      //   utils,
+      //   splitText,
+      // } from "https://esm.sh/animejs";
+      const { animate, waapi, stagger, utils, splitText, createTimeline } =
+        anime;
 
-      const spanElements = utils.$("#title-container span");
+      const titleChars = splitText("h1", {
+        chars: { wrap: true },
+        words: false,
+        lines: false,
+        debug: true,
+      });
+      const parkedChars = splitText("h2", { words: false, chars: true });
+      const params = {
+        split: splitText("h2", { words: false, chars: true }),
+        strength: 0,
+      };
+      console.log(params);
 
-      // Pop into view with scaling and fading
-      waapi.animate(spanElements, {
-        scale: [0.5, 1.2, 1],
-        opacity: [0, 1, 1],
-        delay: stagger(100),
-        duration: 600,
+      const introTl = createTimeline({
         loop: false,
-        ease: "inOut(2)",
+        easing: "easeOutExpo",
+        duration: 800,
       });
+      introTl
+        .add(titleChars.chars, {
+          translateY: ["1.1em", 0],
+          translateZ: 0,
+          duration: 750,
+          delay: stagger(50),
+        })
+        .add(parkedChars.chars, {
+          // y: [{ from: "16rem", ease: "outExpo", duration: 800 }], // Start from 16rem below and pop up
+          opacity: [0, 1, 1],
+          // y: [{ from: "100", ease: "inOut(2)", duration: 400 }, { to: 0 }],
+          // translateY: ["1.1em", 0],
+          // y: [100, 0],
+          // translateY: {
+          //   from: "16rem",
+          //   to: "2rem",
+          //   // to: "0rem",
+          //   duration: 800,
+          //   easing: "outExpo",
+          // }, // Start from 16rem below and pop up to 2rem, then settle at 0rem
+          scale: [0.5, 1.2, 1],
+          delay: stagger(100),
+          duration: 1000,
+          // autoplay: false,
+          // loop: false,
+          ease: "inOut(2)",
+        });
 
+      // ORIG
       // Animate the span elements to move up and down
-      waapi.animate(spanElements, {
-        translateY: `-4rem`,
-        delay: stagger(100),
-        duration: 1000,
-        loop: true,
-        alternate: true,
-        reversed: true,
-        ease: "inOut(2)",
-      });
+      // waapi.animate(chars, {
+      //   translateY: `-4rem`,
+      //   delay: stagger(100),
+      //   duration: 1000,
+      //   loop: true,
+      //   alternate: true,
+      //   reversed: true,
+      //   ease: "inOut(2)",
+      // });
+
+      const waveAnim = createTimeline({ autoplay: false });
+
+      waveAnim.add(
+        parkedChars.chars,
+        {
+          y: ["-50%", "50%"],
+          duration: 1000,
+          loop: true,
+          alternate: true,
+          ease: "inOut(2)",
+          // autoplay: false,
+          // reversed: true,
+          // modifier: (v) => v * 1, // Reduce the movement to 50% of the original value
+          // delay: stagger(50),
+        },
+        stagger(100),
+      );
 
       // Animate the title container to move left and right
-      animate("#title-container", {
+      const lr = animate("#title-container", {
         translateX: [
           { to: "-2rem", duration: 3000, easing: "inOut(2)" },
           { to: "0rem", duration: 3000, easing: "inOut(2)" }, // Return to center
@@ -196,19 +251,28 @@
         // reversed: true,
         loopDelay: 3000,
         easing: "linear",
+        autoplay: false,
       });
 
-      // Animate the span elements to change color
-      waapi.animate(spanElements, {
-        color: ["#0070f3", "#329DD9", "#D848BC", "#F99F12"],
-        duration: 4000,
-        easing: "linear",
-        loop: true,
-        reverse: true,
-        alternate: true,
-        delay: stagger(100),
-        ease: "inOut(4)",
+      introTl.then(() => {
+        waveAnim.play();
+        lr.play();
       });
+      //   waveAnim.play();
+      //   lr.play();
+      // });
+
+      // Animate the span elements to change color
+      // waapi.animate(chars, {
+      //   color: ["#0070f3", "#329DD9", "#D848BC", "#F99F12"],
+      //   duration: 4000,
+      //   easing: "linear",
+      //   loop: true,
+      //   reverse: true,
+      //   alternate: true,
+      //   delay: stagger(100),
+      //   ease: "inOut(4)",
+      // });
     </script>
   </body>
 </html>
