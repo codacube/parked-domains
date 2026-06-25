@@ -10,6 +10,10 @@
       rel="stylesheet"
     />
     <title>Domain is parked</title>
+    <script>
+      document.documentElement.classList.add("js-enabled");
+    </script>
+
     <style>
       /* 1. Reset defaults and force layout to fill the viewport exactly */
       * {
@@ -79,6 +83,12 @@
         /* color: rgb(37, 99, 235); */
         display: flex;
         z-index: 10;
+      }
+
+      .js-enabled .hidden-char {
+        opacity: 0;
+        display: inline-block;
+        transform: translateY(30px);
       }
 
       .title1 {
@@ -162,12 +172,15 @@
         anime;
 
       const titleChars = splitText("h1", {
-        chars: { wrap: true },
+        chars: { wrap: true, class: "hidden-char" },
         words: false,
         lines: false,
         debug: true,
       });
-      const parkedChars = splitText("h2", { words: false, chars: true });
+      const parkedChars = splitText("h2", {
+        words: false,
+        chars: { class: "hidden-char", wrap: "visible" },
+      });
       const params = {
         split: splitText("h2", { words: false, chars: true }),
         strength: 0,
@@ -181,35 +194,25 @@
       });
       introTl
         .add(titleChars.chars, {
-          translateY: ["1.1em", 0],
+          opacity: 1,
+          translateY: [30, 0],
           translateZ: 0,
-          duration: 750,
+
+          // duration: 750,
           delay: stagger(50),
         })
         .add(parkedChars.chars, {
-          // y: [{ from: "16rem", ease: "outExpo", duration: 800 }], // Start from 16rem below and pop up
-          opacity: [0, 1, 1],
-          // y: [{ from: "100", ease: "inOut(2)", duration: 400 }, { to: 0 }],
-          // translateY: ["1.1em", 0],
-          // y: [100, 0],
-          // translateY: {
-          //   from: "16rem",
-          //   to: "2rem",
-          //   // to: "0rem",
-          //   duration: 800,
-          //   easing: "outExpo",
-          // }, // Start from 16rem below and pop up to 2rem, then settle at 0rem
+          opacity: [0, 1],
+          translateY: [30, "-50%"],
           scale: [0.5, 1.2, 1],
+          translateZ: 0,
           delay: stagger(100),
-          duration: 1000,
-          // autoplay: false,
-          // loop: false,
           ease: "inOut(2)",
         });
 
       // ORIG
       // Animate the span elements to move up and down
-      // waapi.animate(chars, {
+      // const waveAnim = waapi.animate(parkedChars.chars, {
       //   translateY: `-4rem`,
       //   delay: stagger(100),
       //   duration: 1000,
@@ -219,20 +222,14 @@
       //   ease: "inOut(2)",
       // });
 
-      const waveAnim = createTimeline({ autoplay: false });
-
-      waveAnim.add(
+      const waveAnim = createTimeline({ autoplay: false }).add(
         parkedChars.chars,
         {
           y: ["-50%", "50%"],
-          duration: 1000,
+          duration: 850,
           loop: true,
           alternate: true,
           ease: "inOut(2)",
-          // autoplay: false,
-          // reversed: true,
-          // modifier: (v) => v * 1, // Reduce the movement to 50% of the original value
-          // delay: stagger(50),
         },
         stagger(100),
       );
@@ -258,21 +255,18 @@
         waveAnim.play();
         lr.play();
       });
-      //   waveAnim.play();
-      //   lr.play();
-      // });
 
       // Animate the span elements to change color
-      // waapi.animate(chars, {
-      //   color: ["#0070f3", "#329DD9", "#D848BC", "#F99F12"],
-      //   duration: 4000,
-      //   easing: "linear",
-      //   loop: true,
-      //   reverse: true,
-      //   alternate: true,
-      //   delay: stagger(100),
-      //   ease: "inOut(4)",
-      // });
+      waapi.animate(parkedChars.chars, {
+        color: ["#0070f3", "#329DD9", "#D848BC", "#F99F12"],
+        duration: 4000,
+        easing: "linear",
+        loop: true,
+        reverse: true,
+        alternate: true,
+        delay: stagger(100),
+        ease: "inOut(4)",
+      });
     </script>
   </body>
 </html>
