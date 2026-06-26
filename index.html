@@ -155,111 +155,123 @@
       </main>
 
       <footer>
-        <p>&copy; 2026 Your Company. All rights reserved.</p>
+        <p>
+          &copy; 2026 parked by
+          <a href="https://www.codacube.co.nz">codacube.co.nz</a> All rights
+          reserved | Made with ❤️ in NZ.
+        </p>
       </footer>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/animejs/dist/bundles/anime.umd.min.js"></script>
-    <script>
-      // import {
-      //   animate,
-      //   waapi,
-      //   JSAnimation,
-      //   stagger,
-      //   utils,
-      //   splitText,
-      // } from "https://esm.sh/animejs";
-      const { animate, waapi, stagger, utils, splitText, createTimeline } =
-        anime;
+    <script type="module">
+      import {
+        animate,
+        waapi,
+        stagger,
+        utils,
+        splitText,
+        createTimeline,
+      } from "https://esm.sh/animejs";
 
-      const titleChars = splitText("#title-intro", {
-        chars: { wrap: true, class: "hidden-char" },
-        words: false,
-        lines: false,
+      window.addEventListener("load", () => {
+        document.fonts.ready.then(() => {
+          initAnimations();
+        });
       });
 
-      const parkedChars = splitText("h2", {
-        words: false,
-        chars: { class: "hidden-char", wrap: "visible" },
-      });
-      const params = {
-        split: splitText("h2", { words: false, chars: true }),
-        strength: 0,
-      };
-      console.log(params);
-
-      const introTl = createTimeline({
-        loop: false,
-        easing: "easeOutExpo",
-        duration: 800,
-      });
-      introTl
-        .add(titleChars.chars, {
-          opacity: 1,
-          translateY: [30, 0],
-          translateZ: 0,
-
-          // duration: 750,
-          delay: stagger(50),
-        })
-        .add(parkedChars.chars, {
-          opacity: [0, 1],
-          translateY: [30, "-50%"],
-          scale: [0.5, 1.2, 1],
-          translateZ: 0,
-          delay: stagger(100),
-          ease: "inOut(2)",
+      function initAnimations() {
+        const titleChars = splitText("#title-intro", {
+          chars: { wrap: true, class: "hidden-char" },
+          words: false,
+          lines: false,
         });
 
-      const waveAnim = createTimeline({ autoplay: false }).add(
-        parkedChars.chars,
-        {
-          y: ["-50%", "50%"],
-          duration: 850,
-          loop: true,
-          alternate: true,
-          ease: "inOut(2)",
-        },
-        stagger(100),
-      );
+        const parkedChars = splitText("h2", {
+          words: false,
+          chars: { class: "hidden-char", wrap: "visible" },
+        });
+        const params = {
+          split: splitText("h2", { words: false, chars: true }),
+          strength: 0,
+        };
+        console.log(params);
 
-      // Animate the title container to move left and right
-      const containerLeftRightAnim = animate("#title-container", {
-        translateX: [
-          { to: "-2rem", duration: 3000, easing: "inOut(2)" },
-          { to: "0rem", duration: 3000, easing: "inOut(2)" }, // Return to center
-          { to: "2rem", duration: 3000, easing: "intOut(2)" },
-          { to: "0rem", duration: 3000, easing: "inOut(2)" }, // Return to center
-        ],
-        delay: 3000,
-        loop: true,
-        loopDelay: 3000,
-        easing: "linear",
-        autoplay: false,
-      });
+        const introTl = createTimeline({
+          loop: false,
+          easing: "easeOutExpo",
+          duration: 800,
+        });
+        introTl
+          .add(titleChars.chars, {
+            opacity: 1,
+            translateY: [30, 0],
+            translateZ: 0,
 
-      const colWaveAnim = createTimeline({ autoplay: false, delay: 1000 }).add(
-        parkedChars.chars,
-        {
-          color: [
-            { to: "#0070f3" },
-            { to: "#329DD9" },
-            { to: "#D848BC" },
-            { to: "#F99F12" },
+            // duration: 750,
+            delay: stagger(50),
+          })
+          .add(parkedChars.chars, {
+            opacity: [0, 1],
+            translateY: [30, "-50%"],
+            scale: [0.5, 1.2, 1],
+            translateZ: 0,
+            delay: stagger(100),
+            ease: "inOut(2)",
+          });
+
+        const waveAnim = createTimeline({ autoplay: false }).add(
+          parkedChars.chars,
+          {
+            y: ["-50%", "50%"],
+            duration: 850,
+            loop: true,
+            alternate: true,
+            ease: "inOut(2)",
+          },
+          stagger(100),
+        );
+
+        // Animate the title container to move left and right
+        const containerLeftRightAnim = animate("#title-container", {
+          translateX: [
+            { to: "-2rem", duration: 3000, easing: "inOut(2)" },
+            { to: "0rem", duration: 3000, easing: "inOut(2)" }, // Return to center
+            { to: "2rem", duration: 3000, easing: "intOut(2)" },
+            { to: "0rem", duration: 3000, easing: "inOut(2)" }, // Return to center
           ],
-          duration: 4000,
+          delay: 3000,
           loop: true,
-          alternate: true,
-          ease: "linear",
-        },
-        stagger(100),
-      );
+          loopDelay: 3000,
+          easing: "linear",
+          autoplay: false,
+        });
 
-      introTl.then(() => {
-        waveAnim.play();
-        containerLeftRightAnim.play();
-        colWaveAnim.play();
-      });
+        const colWaveAnim = createTimeline({
+          autoplay: false,
+          delay: 1000,
+        }).add(
+          parkedChars.chars,
+          {
+            color: [
+              { to: "#0070f3" },
+              { to: "#329DD9" },
+              { to: "#D848BC" },
+              { to: "#F99F12" },
+            ],
+            duration: 4000,
+            loop: true,
+            alternate: true,
+            ease: "linear",
+          },
+          stagger(100),
+        );
+
+        introTl.then(() => {
+          waveAnim.play();
+          containerLeftRightAnim.play();
+          colWaveAnim.play();
+        });
+      }
     </script>
   </body>
 </html>
